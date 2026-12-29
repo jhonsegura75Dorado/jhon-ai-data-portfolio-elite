@@ -4,27 +4,24 @@ export const linkedin='https://www.linkedin.com/in/jhon-alexander-segura-dorado-
 export const github='https://github.com/jhonsegura75Dorado'
 export const cases=[
 {
-  name:['Pagos por hora','Hourly payments'], metric:['6 %','6%'], unit:['WAPE en pagos aprobados','WAPE for approved payments'],
-  title:['¿Cuántos pagos esperar cada hora?','How many payments should we expect each hour?'],
-  text:['Para distinguir una caída inusual de una hora de baja demanda, entrené modelos con más de 50 millones de registros históricos. Estimé por separado las transacciones aprobadas, rechazadas y reversadas.','To distinguish unusual drops from quiet periods, I trained models on over 50 million historical records. I forecast approved, declined and reversed transactions separately.'],
-  result:['El error ponderado fue del 6 % en aprobadas y del 9,17 % en reversos. Comparar el volumen observado con el previsto ayuda a decidir qué horas investigar.','Weighted error was 6% for approvals and 9.17% for reversals. Comparing actual and expected volumes helps identify hours worth investigating.'],
-  tech:['Construí rezagos, medias móviles y variables de calendario y festivos. Separé los ceros reales de los datos faltantes y validé con ventanas sucesivas en orden temporal. Un WAPE global puede ocultar errores en horas de bajo volumen, por eso conviene revisar también los residuos por franja.','I built lag, rolling average, holiday and calendar features. I separated true zeros from missing values and used walk-forward validation. Aggregate WAPE can hide large errors during quiet hours, so hourly residuals are worth reviewing too.'],
-  tags:'Python · LightGBM · Walk-forward'
+ name:['Pagos','Payments'], title:['¿Una caída en los pagos requiere intervención?','Does a drop in payments require intervention?'],
+ text:['En una feria virtual, una tienda recibe menos confirmaciones de pago de las previstas. La diferencia podría surgir de una baja de demanda o de un retraso en los datos.','During an online fair, a store receives fewer payment confirmations than expected. Lower demand or delayed data could explain the gap.'],
+ result:['Primero comprobaría que los eventos estén llegando a tiempo. Si el desvío persiste con datos completos, revisaría la latencia y los rechazos antes de escalar.','I would check event freshness first. If the gap persisted with complete data, I would check latency and declines before escalating.'],
+ tech:['Para evaluar un pronóstico usaría ventanas de validación sucesivas y mediría el WAPE por periodo. El error agregado puede ocultar problemas puntuales. El simulador usa una referencia sintética precalculada.','I would evaluate forecasts with walk-forward validation and WAPE by period. Aggregate error can hide short disruptions. The simulator uses a precomputed synthetic baseline.'],
+ tags:'Python · Forecasting · WAPE'
 },
 {
- name:['Abastecimiento','Supply planning'],metric:['32 %','32%'],unit:['Reducción observada en costos de distribución','Observed reduction in distribution costs'],
- title:['¿Qué puntos necesitan recibir insumos primero?','Which locations need supplies first?'],
- text:['Desarrollé un modelo de demanda de rollos de papel para 5.438 puntos de servicio. Construí una aplicación de análisis y alertas en AWS Quick para orientar los envíos.','I developed a paper roll demand model for 5,438 service locations and built an AWS Quick application with alerts to guide shipments.'],
- result:['El pronóstico registró un WAPE del 12,95 %. En la comparación antes y después, los costos de distribución bajaron un 32 %. Otros cambios operativos pudieron influir.','The forecast recorded 12.95% WAPE. Distribution costs fell 32% in the before-and-after comparison. Other operational changes may have contributed.'],
- tech:['El error del pronóstico y el costo de los envíos responden a preguntas distintas. Para evaluar una política de reposición también revisaría faltantes y exceso de inventario. En el proyecto independiente con OR-Tools exploro cómo equilibrar esos riesgos.','Forecast error and shipment costs answer different questions. To evaluate replenishment I would also track shortages and excess stock. My independent OR-Tools project explores this trade-off.'],
- tags:'Python · AWS Quick · WAPE'
+ name:['Abastecimiento','Supply planning'],title:['¿Cuál de dos tiendas debe recibir el próximo envío?','Which of two stores should receive the next shipment?'],
+ text:['Una librería tiene menos cuadernos en stock, pero otra vende mucho más rápido y tarda más en recibir pedidos.','One bookstore has fewer notebooks in stock, but another sells faster and has longer delivery times.'],
+ result:['Priorizaría la tienda con mayor riesgo de quedarse sin existencias antes de la siguiente entrega. Compararía el costo del viaje con el riesgo de faltantes.','I would prioritize the store most likely to run out before the next delivery and weigh shipping costs against shortage risk.'],
+ tech:['Estimaría los días de cobertura con demanda prevista e inventario disponible. Probaría escenarios de retraso y demanda irregular antes de decidir.','I would estimate days of cover from forecast demand and stock on hand, then test delivery delays and variable demand.'],
+ tags:'Python · OR-Tools'
 },
 {
- name:['Atención en red','Service network'],metric:['24 %','24%'],unit:['Reducción observada en costos de atención','Observed reduction in service costs'],
- title:['¿Cuándo conviene visitar un punto de servicio?','When does a service point need a visit?'],
- text:['Diseñé una matriz de cuatro segmentos para priorizar mensajes, llamadas y visitas. El equipo podía elegir el canal según el volumen de actividad y las señales de riesgo de cada punto.','I designed a four-segment matrix to prioritize messages, calls and site visits. Teams could choose a channel based on activity volume and risk signals at each location.'],
- result:['Se observó una reducción del 24 % en costos de atención. Presenté los resultados a vicepresidencias. La cifra mide costos y no permite inferir cuántas visitas se evitaron.','Service costs fell by 24% during the observation period. I presented the findings to vice presidents. This figure measures costs and does not quantify changes in visit counts.'],
- tech:['Usé reglas interpretables para clasificar los puntos y explicar las prioridades. Para medir el efecto incremental propondría comparar grupos similares por antigüedad, zona y volumen antes de cambiar el canal de atención.','I used interpretable rules to classify locations and explain priorities. To estimate incremental effects I would compare groups matched on tenure, geography and volume before changing the service channel.'],
+ name:['Atención','Customer service'],title:['¿Cuándo conviene una visita?','When is an on-site visit worthwhile?'],
+ text:['Una red ficticia de talleres debe repartir el tiempo de sus técnicos entre llamadas y visitas a comercios con interrupciones de servicio.','A fictional repair network must divide staff time between calls and visits to shops experiencing service interruptions.'],
+ result:['Reservaría las visitas para casos que requieran intervención física. Mediría el tiempo de resolución y las reincidencias junto con el costo.','I would reserve visits for problems requiring physical intervention and track resolution time and repeat incidents alongside costs.'],
+ tech:['Compararía grupos con condiciones iniciales similares. Una comparación antes y después por sí sola no permite atribuir el cambio a la estrategia.','I would compare groups with similar starting conditions. A before-and-after comparison alone cannot establish causation.'],
  tags:'SQL · Python · Streamlit'
 }]
 export const projects=[

@@ -17,7 +17,7 @@ export default function App(){
   history.replaceState(null,'',url)
  },[en])
  useEffect(()=>{const close=e=>{if(e.key==='Escape')setOpen(false)}; window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[])
- const links=[['casos',t('Casos','Cases')],['lab',t('Laboratorio','Lab')],['experiencia',t('Experiencia','Experience')],['codigo',t('Proyectos','Projects')],['formacion',t('Formación','Education')]]
+ const links=[['casos',t('Casos','Cases')],['lab',t('Laboratorio','Lab')],['experiencia',t('Experiencia','Experience')],['codigo',t('Proyectos','Projects')],['formacion',t('Formación','Education')],['libros',t('Libros','Books')]]
  return <>
  <a className="skip" href="#inicio">{t('Saltar al contenido','Skip to content')}</a>
  <header><div className="wrap bar">
@@ -35,18 +35,17 @@ export default function App(){
  <p className="sub">{t('En Wompi y Sistecrédito he trabajado con equipos de negocio para decidir cuándo investigar una caída, reponer insumos o priorizar una cobranza.','At Wompi and Sistecrédito, I’ve worked with business teams to decide when to investigate a drop in payments, replenish supplies or prioritize collections.')}</p>
  <div className="actions"><a className="pill" href="#casos">{t('Explorar casos','Explore cases')} <ArrowDown/></a><a className="outline" href={github} {...ext}><Github/>GitHub</a></div>
  </div>
- <div className="portrait"><img src={import.meta.env.BASE_URL+'profile-photo.jpeg'} width="1254" height="1254" alt="Jhon Alexander Segura Dorado"/><div><MapPin/> Colombia · {t('Trabajo remoto e internacional','Remote & international work')}</div></div>
+ <div className="portrait"><img src={import.meta.env.BASE_URL+'jhon-segura.webp'} width="800" height="800" alt="Jhon Alexander Segura Dorado"/><div><MapPin/> Colombia · {t('Trabajo remoto e internacional','Remote & international work')}</div></div>
  </section>
- <div className="stats wrap">{[['50 M+',t('Registros históricos analizados','Historical records analyzed')],...cases.map(c=>[tr(c.metric),tr(c.unit)])].map(([v,k])=><div key={k}><strong>{v}</strong><span>{k}</span></div>)}</div>
  <section id="casos" className="wrap section">
- <div className="over">{t('Experiencia aplicada · Wompi','Applied work · Wompi')}</div>
+ <div className="over">{t('Casos ilustrativos · Escenarios ficticios','Illustrative cases · Fictional scenarios')}</div>
  <h2>{t('Tres decisiones operativas','Three operational decisions')}</h2>
  <div className="tabs">{cases.map((c,i)=><button key={i} aria-pressed={active===i} onClick={()=>select(i)}>{tr(c.name)}</button>)}</div>
  <article key={active} className="panel case">
  <div><h3>{tr(item.title)}</h3><p>{tr(item.text)}</p><small>{item.tags}</small></div>
- <div><small>{t('Resultado observado','Observed outcome')}</small><p>{tr(item.result)}</p>
+ <div><small>{t('Decisión propuesta','Proposed decision')}</small><p>{tr(item.result)}</p>
  <details><summary>{t('Método y límites','Method and limitations')}</summary><p>{tr(item.tech)}</p></details>
- {active===0&&<a className="inline" href="#lab">{t('Probar el cálculo de WAPE','Try the WAPE calculation')} <ArrowDown/></a>}
+ {active===0&&<a className="inline" href="#lab">{t('Simular una alerta','Simulate an alert')} <ArrowDown/></a>}
  {active===1&&<a className="inline" href={github+'/'+projects[0][0]} {...ext}>{t('Ejemplo independiente en GitHub','Independent example on GitHub')}<ArrowUpRight/></a>}</div>
  </article></section>
  <Lab t={t} en={en}/>
@@ -66,18 +65,28 @@ export default function App(){
  <p>{t('En formación','In development')} · Docker, CI/CD, FastAPI, dbt, Airflow.</p></details>
  </section>
  <section className="section wrap" id="formacion">
- <div className="over">{t('Formación y publicaciones','Education and publications')}</div>
- <h2>{t('Investigación y docencia','Research and teaching')}</h2>
+ <div className="over">{t('Formación y reconocimiento','Education and recognition')}</div>
+ <h2>{t('Formación académica','Academic background')}</h2>
  <div className="grid halves"><div>
  {[[t('Maestría en Ciencia de Datos','Master’s in Data Science'),'Pontificia Universidad Javeriana · 2022–2024'],[t('Especialización en Analítica de Datos Financieros','Specialization in Financial Data Analytics'),'Universidad de los Andes · 2023–2024'],[t('Ingeniería Industrial','Industrial Engineering'),'Unicomfacauca · 2016–2021'],['IBM Data Engineer',t('Certificación · IBM','Credential · IBM')]].map(([name,place])=><div className="line" key={name}><b>{name}</b><p>{place}</p></div>)}</div>
- <div>{[[31,'Introducción a R para análisis de datos','2024'],[17,'Fundamentos de simulación con FlexSim','2023']].map(([num,name,year])=><a className="line" key={num} href={'https://selloeditorial.unicomfacauca.edu.co/Publicaciones/catalog/book/'+num} {...ext}><b>{name} <ArrowUpRight/></b><p>{t('Coautor','Co-author')} · Unicomfacauca · {year}</p></a>)}
+ <div>
  <div className="line"><b>{t('4.º lugar · Desafío de Innovación Copernicus','4th place · Copernicus Innovation Challenge')}</b><p>RedCLARA · Satellite Data Interpreter</p></div></div></div></section>
+ <section className="section wrap" id="libros">
+ <div className="over">{t('Coautoría · Sello Editorial Unicomfacauca','Co-authored · Unicomfacauca Press')}</div>
+ <h2>{t('Libros y guías de clase','Books and teaching guides')}</h2>
+ <div className="books">
+ {[[31,'R','Introducción a R para análisis de datos',2024,t('De la preparación de datos al análisis estadístico con un caso práctico.','From data preparation to statistical analysis through a hands-on case.')],[17,'Fx','Fundamentos de simulación con FlexSim',2023,t('Modelado de procesos industriales y simulación de eventos discretos.','Industrial process modeling and discrete-event simulation.')]].map(([id,mark,name,year,description])=>
+ <a key={id} className="book" href={'https://selloeditorial.unicomfacauca.edu.co/Publicaciones/catalog/book/'+id} {...ext}>
+ <span className="spine" aria-hidden="true">{mark}</span>
+ <div><small>{year} · {t('En español','In Spanish')}</small><h3 lang="es">{name}</h3><p>{description}</p>
+ <span className="pill">{t('Abrir libro','View book')} <ArrowUpRight/></span></div></a>)}
+ </div></section>
  </main>
  <footer id="contacto"><div className="wrap section">
  <div className="over">Jhon Alexander Segura Dorado</div>
  <h2>{t('Hablemos de tu equipo','Let’s talk about your team')}</h2>
  <p>{t('Me interesan oportunidades en ciencia de datos y machine learning aplicado a operaciones financieras.','I’m interested in data science and applied machine learning roles in financial operations.')}</p>
  <div className="actions"><a className="pill" href={'mailto:'+email}><Mail/>{email}</a><a className="outline" href={linkedin} {...ext}><Linkedin/>LinkedIn</a></div>
- <p>{t('Español nativo · Inglés intermedio','Native Spanish · Intermediate English')}</p></div></footer>
+</div></footer>
  </>
 }

@@ -97,3 +97,26 @@ footer{background:#172927}footer h2{margin-bottom:16px}
  .actions{gap:9px}.job{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.book{background:linear-gradient(130deg,#19282b,#101919);border:1px solid #3a5452;border-radius:18px;padding:28px;display:flex;align-items:center;gap:26px}
+.book:hover{border-color:var(--mint);transform:translateY(-3px)}
+.spine{width:110px;height:157px;display:grid;place-items:center;flex:none;border-radius:3px 10px 10px 3px;box-shadow:inset 7px 0 #13192538,inset 10px 0 #ffffff25,0 9px 18px #0004;background:repeating-radial-gradient(circle at 105% 108%,transparent 0 9px,#0f292022 10px 11px),#79e5c2;color:#102829;font-size:52px;font-weight:700;letter-spacing:-.08em;border-bottom:5px solid #ced9d2}
+.book+ .book .spine{background-color:#b6baff}
+.book h3{font-size:25px}.book p,.note{font-size:15px}.book .pill{margin-top:20px;font-size:14px;padding:10px 15px}
+.controls,.numbers,.events>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.console{background:#131e20;border:1px solid #364442;border-radius:18px;margin-top:28px}
+.controls,.events{padding:20px 28px}
+.console .lab{background:transparent;border:0;border-radius:0;border-block:1px solid #344544;margin:0;align-items:start}
+.controls button{font-size:14px;padding:10px 14px}
+.numbers b{font-size:clamp(21px,2vw,30px)}
+.level0{color:#7ae7c3}.level1{color:#ffcf77}.level2{color:#ff9e94}.level3{color:#b1c7ff}
+.alert{background:#0d1516;border-radius:10px;border-left:4px solid;padding:17px;margin-bottom:22px}
+.alert svg{width:20px;vertical-align:middle}
+.alert p{font-size:16px;margin-top:8px}
+.alert b{font-size:19px}
+.events>div{justify-content:flex-start;font-size:15px;margin-top:8px}
+.events time{font-variant-numeric:tabular-nums;color:#afc5c1}
+.console input{margin:12px 0}
+@media(max-width:1100px){nav{gap:16px}.book{padding:18px;gap:18px}.spine{width:80px;height:120px;font-size:38px}}
+@media(max-width:850px){.books{grid-template-columns:1fr}.numbers small{font-size:12px}.controls,.events,.console .lab{padding:16px}.controls .actions{gap:6px}.controls button{padding:10px;font-size:13px}.book h3{font-size:21px}}
+@media(max-width:450px){.spine{width:56px;height:87px;font-size:26px}.book{align-items:start;gap:13px;padding:14px}.book .pill{font-size:13px;padding:9px}.numbers{gap:6px}.controls button{padding:8px}.alert{padding:12px}.lab svg{font-size:16px}.lab .alert svg{width:20px}}
